@@ -10,9 +10,10 @@
   "theme_color": "#120f0d",
   "icons": [
     {
-      "src": "https://hmodhythem-del.github.io/arabic-literature-movies/icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23120f0d'/%3E%3Ctext x='96' y='124' font-size='86' text-anchor='middle' fill='%23e3b261'%3E%D8%A3%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
