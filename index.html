@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أفلام روائع الأدب العربي — الصف الثاني الثانوي</title>
+  <style>
+    :root {
+      --bg: #120f0d;
+      --surface: #1d1714;
+      --surface-2: #2a211c;
+      --text: #f6efe9;
+      --muted: #b8a89a;
+      --gold: #e3b261;
+      --gold-dim: rgba(227, 178, 97, 0.16);
+      --accent: #c96a3b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #281d16 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(18, 15, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.2rem; color: var(--gold); }
+    .subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--gold); }
+    button.primary {
+      background: var(--gold);
+      color: #1a120b;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .progress-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .bar {
+      height: 8px;
+      background: #0d0a09;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.25s ease;
+    }
+    main { padding: 18px; }
+    .banner {
+      background: linear-gradient(135deg, rgba(201, 106, 59, 0.22), rgba(227, 178, 97, 0.12));
+      border: 1px solid rgba(227, 178, 97, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    input.search { flex: 1; min-width: 210px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.watched { border-color: rgba(56, 161, 105, 0.55); }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .tag {
+      background: var(--gold-dim);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-ok { color: #68d391; font-weight: 700; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .links, .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    a.link-btn {
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: var(--gold);
+      border: 1px solid rgba(227, 178, 97, 0.35);
+    }
+    .fav.active { color: #f6ad55; border-color: #f6ad55; }
+    dialog {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 18px;
+      width: min(92vw, 440px);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h1>أفلام روائع الأدب العربي</h1>
+          <div class="subtitle">الصف الثاني الثانوي (بكالوريا) — متابعة المشاهدة والمفضلة</div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="openAddBtn">+ إضافة فيلم أو رابط</button>
+          <button id="resetBtn">إعادة ضبط</button>
+        </div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-head">
+          <span id="progressText">تمت مشاهدة 0 من 0</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="banner">
+      <div>
+        <div class="tag" style="margin-bottom:6px;">عرض مميز</div>
+        <h2 style="margin:0 0 4px;font-size:1.15rem;">مختارات أفلام ومسرحيات روائع الأدب العربي</h2>
+        <p style="margin:0;color:var(--muted);font-size:0.9rem;">افتح العمل على يوتيوب أو استخدم البحث الذكي، وسجّل تقدمك تلقائيًا على جهازك.</p>
+      </div>
+      <a class="link-btn" target="_blank" rel="noopener" href="
