@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120f0d" />
+  <link rel="manifest" href="./manifest.json" />
   <title>أفلام روائع الأدب العربي — الصف الثاني الثانوي</title>
   <style>
     :root {
@@ -237,6 +239,12 @@
 
     [searchInput, categorySelect, filterSelect].forEach(el => el.addEventListener("input", render));
     render();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
